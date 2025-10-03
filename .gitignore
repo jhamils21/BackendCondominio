@@ -1,0 +1,49 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+*.pyo
+*.pyd
+
+# Archivos de Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+
+# Migraciones (opcional ignorarlas si quieres mantenerlas)
+*/migrations/__pycache__/
+*/migrations/*.pyc
+# Si no quieres subir las migraciones:
+# */migrations/
+
+# Archivos estáticos y media
+/staticfiles/
+/media/
+
+# Archivos de entorno
+.env
+*.env
+.env.*
+
+# Virtualenv
+venv/
+env/
+ENV/
+.env/
+Scripts/
+bin/
+Lib/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

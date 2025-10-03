@@ -1,0 +1,2370 @@
+openapi: 3.0.3
+info:
+  title: Condominio Inteligente API
+  version: 1.0.0
+  description: API para gestión de condominio inteligente
+paths:
+
+  /api/guardias/:
+    get:
+      operationId: api_guardias_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGuardiaList'
+          description: ''
+    post:
+      operationId: api_guardias_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guardia'
+          description: ''
+  /api/guardias/{id}/:
+    get:
+      operationId: api_guardias_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Guardia.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guardia'
+          description: ''
+    put:
+      operationId: api_guardias_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Guardia.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Guardia'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guardia'
+          description: ''
+    patch:
+      operationId: api_guardias_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Guardia.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGuardia'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGuardia'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGuardia'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guardia'
+          description: ''
+    delete:
+      operationId: api_guardias_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Guardia.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  
+  /api/registros/:
+    get:
+      operationId: api_registros_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegistroVisitaList'
+          description: ''
+    post:
+      operationId: api_registros_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+  /api/registros/{id}/:
+    get:
+      operationId: api_registros_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Registro de Visita.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+    put:
+      operationId: api_registros_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Registro de Visita.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+    patch:
+      operationId: api_registros_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Registro de Visita.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+    delete:
+      operationId: api_registros_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Registro de Visita.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/registros/{id}/register_exit/:
+    patch:
+      operationId: api_registros_register_exit_partial_update
+      description: Registrar salida
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Registro de Visita.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRegistroVisita'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+  /api/registros/register_entry/:
+    post:
+      operationId: api_registros_register_entry_create
+      description: Registrar entrada por QR escaneado
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegistroVisita'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroVisita'
+          description: ''
+  /api/reportes/:
+    get:
+      operationId: api_reportes_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReporteList'
+          description: ''
+    post:
+      operationId: api_reportes_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reporte'
+          description: ''
+  /api/reportes/{id}/:
+    get:
+      operationId: api_reportes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reporte.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reporte'
+          description: ''
+    put:
+      operationId: api_reportes_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reporte.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reporte'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reporte'
+          description: ''
+    patch:
+      operationId: api_reportes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reporte.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReporte'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReporte'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReporte'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reporte'
+          description: ''
+    delete:
+      operationId: api_reportes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reporte.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/reservas/:
+    get:
+      operationId: api_reservas_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReservaAreaComunList'
+          description: ''
+    post:
+      operationId: api_reservas_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+  /api/reservas/{id}/:
+    get:
+      operationId: api_reservas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+    put:
+      operationId: api_reservas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReservaAreaComun'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+    patch:
+      operationId: api_reservas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+    delete:
+      operationId: api_reservas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/reservas/{id}/cancelar/:
+    patch:
+      operationId: api_reservas_cancelar_partial_update
+      description: 'Cancelar una reserva (propietario: si está pendiente o confirmada;
+        admin siempre).'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+  /api/reservas/{id}/confirm/:
+    patch:
+      operationId: api_reservas_confirm_partial_update
+      description: Confirmar reserva y generar cargo en expensa
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Reserva de Área Común.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReservaAreaComun'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaAreaComun'
+          description: ''
+  /api/seguridad/registros/recientes/:
+    get:
+      operationId: api_seguridad_registros_recientes_retrieve
+      description: Lista últimos N registros (default 30) para vista rápida del guardia.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/seguridad/salida/{id}/:
+    patch:
+      operationId: api_seguridad_salida_partial_update
+      description: Marca hora de salida en un registro.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/seguridad/scan/placa/:
+    post:
+      operationId: api_seguridad_scan_placa_create
+      description: Escaneo de placa (imagen o texto directo).
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/seguridad/scan/qr/:
+    post:
+      operationId: api_seguridad_scan_qr_create
+      description: Escanea un QR (vehículo, visita o reserva).
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/seguridad/scan/visitante/:
+    post:
+      operationId: api_seguridad_scan_visitante_create
+      description: Escaneo de documento para una Visita ya registrada (pre-autorizada).
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/token/:
+    post:
+      operationId: api_token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: api_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  
+  
+
+  /api/vehiculos/:
+    get:
+      operationId: api_vehiculos_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVehiculoList'
+          description: ''
+    post:
+      operationId: api_vehiculos_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+  /api/vehiculos/{id}/:
+    get:
+      operationId: api_vehiculos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+    put:
+      operationId: api_vehiculos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+    patch:
+      operationId: api_vehiculos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehiculo'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+    delete:
+      operationId: api_vehiculos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/vehiculos/{id}/generate_qr/:
+    post:
+      operationId: api_vehiculos_generate_qr_create
+      description: Generar código QR para vehículo
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Vehículo.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Vehiculo'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehiculo'
+          description: ''
+  /api/visitas/:
+    get:
+      operationId: api_visitas_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVisitaList'
+          description: ''
+    post:
+      operationId: api_visitas_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Visita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Visita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Visita'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visita'
+          description: ''
+  /api/visitas/{id}/:
+    get:
+      operationId: api_visitas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Visita.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visita'
+          description: ''
+    put:
+      operationId: api_visitas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Visita.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Visita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Visita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Visita'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visita'
+          description: ''
+    patch:
+      operationId: api_visitas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Visita.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVisita'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVisita'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVisita'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visita'
+          description: ''
+    delete:
+      operationId: api_visitas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Visita.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+
+
+components:
+  schemas:
+
+    Guardia:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          readOnly: true
+        turno:
+          $ref: '#/components/schemas/TurnoEnum'
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - turno
+      - user
+
+    PaginatedAreaComunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AreaComun'
+    PaginatedComunicadoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comunicado'
+    
+    
+    PaginatedGuardiaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Guardia'
+   
+    PaginatedPropietarioList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Propietario'
+    
+    PaginatedPushSubscriptionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PushSubscription'
+    PaginatedRegistroVisitaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegistroVisita'
+    PaginatedReporteList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reporte'
+    PaginatedReservaAreaComunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservaAreaComun'
+    PaginatedUnidadHabitacionalList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnidadHabitacional'
+    PaginatedVehiculoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Vehiculo'
+    PaginatedVisitaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Visita'
+   
+    PatchedComunicado:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        mensaje:
+          type: string
+        tipo:
+          $ref: '#/components/schemas/ComunicadoTipoEnum'
+        es_masivo:
+          type: boolean
+          description: Si es masivo llega a todos los propietarios
+        propietario:
+          type: integer
+          nullable: true
+          description: Propietario específico si no es masivo
+        propietario_nombre:
+          type: string
+          readOnly: true
+        creado_por:
+          type: integer
+          readOnly: true
+          nullable: true
+        creado_por_nombre:
+          type: string
+          readOnly: true
+        fecha_envio:
+          type: string
+          format: date-time
+          readOnly: true
+        leido:
+          type: string
+          readOnly: true
+    
+    PatchedExpensa:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        total:
+          type: string
+          readOnly: true
+        total_pagado_verificado:
+          type: string
+          readOnly: true
+        saldo_pendiente:
+          type: string
+          readOnly: true
+        esta_vencida:
+          type: string
+          readOnly: true
+        mes_referencia:
+          type: string
+          format: date
+          description: Primer día del mes de referencia
+        cuota_basica:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        reservas:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        multas:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        fecha_vencimiento:
+          type: string
+          format: date
+        pagado:
+          type: boolean
+          readOnly: true
+        observaciones:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+    PatchedGuardia:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          readOnly: true
+        turno:
+          $ref: '#/components/schemas/TurnoEnum'
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+   
+    PatchedPropietario:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          readOnly: true
+        user_data:
+          writeOnly: true
+        documento_identidad:
+          type: string
+          description: Número de documento único
+          maxLength: 20
+        telefono:
+          type: string
+          nullable: true
+          maxLength: 15
+        fecha_nacimiento:
+          type: string
+          format: date
+          nullable: true
+        restringido_por_mora:
+          type: boolean
+          description: Propietario restringido por mora
+        meses_mora:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: Número de meses en mora
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPushSubscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        endpoint:
+          type: string
+          format: uri
+          maxLength: 200
+        p256dh:
+          type: string
+          maxLength: 255
+        auth:
+          type: string
+          maxLength: 128
+        user_agent:
+          type: string
+          nullable: true
+          maxLength: 300
+        activo:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedRegistroVisita:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        guardia_nombre:
+          type: string
+          readOnly: true
+        tipo_acceso:
+          $ref: '#/components/schemas/TipoAccesoEnum'
+        codigo_qr_escaneado:
+          type: string
+          description: Código QR que se escaneó
+        hora_entrada:
+          type: string
+          format: date-time
+          readOnly: true
+        hora_salida:
+          type: string
+          format: date-time
+          nullable: true
+        observaciones:
+          type: string
+          nullable: true
+        visita:
+          type: integer
+          nullable: true
+        vehiculo:
+          type: integer
+          nullable: true
+        reserva:
+          type: integer
+          nullable: true
+        guardia_registro:
+          type: integer
+    PatchedReporte:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        tipo:
+          $ref: '#/components/schemas/ReporteTipoEnum'
+        titulo:
+          type: string
+          maxLength: 200
+        descripcion:
+          type: string
+        ubicacion:
+          type: string
+          nullable: true
+          maxLength: 200
+        foto:
+          type: string
+          format: uri
+          nullable: true
+        estado:
+          $ref: '#/components/schemas/ReporteEstadoEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+    PatchedReservaAreaComun:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        area_nombre:
+          type: string
+          readOnly: true
+        fecha_reserva:
+          type: string
+          format: date
+          description: Fecha de la reserva
+        hora_inicio:
+          type: string
+          format: time
+          description: Hora de inicio
+        hora_fin:
+          type: string
+          format: time
+          description: Hora de finalización
+        num_personas:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        costo_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/ReservaAreaComunEstadoEnum'
+          readOnly: true
+        invitados:
+          description: Lista de invitados con nombres y documentos
+        qr_anfitrion:
+          type: string
+          readOnly: true
+          description: QR para el anfitrión
+        qr_invitados:
+          readOnly: true
+          description: Lista de QRs para invitados
+        observaciones:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+        area:
+          type: integer
+    PatchedUnidadHabitacional:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        numero_unidad:
+          type: string
+          description: 'Ej: A-101, B-203'
+          maxLength: 10
+        edificio:
+          type: string
+          nullable: true
+          maxLength: 50
+        area_m2:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        tipo_unidad:
+          $ref: '#/components/schemas/TipoUnidadEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+    PatchedVehiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        qr_code_url:
+          type: string
+          readOnly: true
+        placa:
+          type: string
+          description: Placa única del vehículo
+          maxLength: 10
+        marca:
+          type: string
+          maxLength: 50
+        modelo:
+          type: string
+          maxLength: 50
+        color:
+          type: string
+          maxLength: 30
+        tipo_vehiculo:
+          $ref: '#/components/schemas/TipoVehiculoEnum'
+        qr_code:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        qr_data:
+          type: string
+          readOnly: true
+          description: Datos del código QR
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+    PatchedVisita:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        unidad_numero:
+          type: string
+          readOnly: true
+        nombre_visitante:
+          type: string
+          maxLength: 100
+        documento_visitante:
+          type: string
+          maxLength: 20
+        telefono_visitante:
+          type: string
+          nullable: true
+          maxLength: 15
+        fecha_visita:
+          type: string
+          format: date
+        hora_entrada_esperada:
+          type: string
+          format: time
+          nullable: true
+        observaciones:
+          type: string
+          nullable: true
+        qr_code:
+          type: string
+          readOnly: true
+          description: Código QR para la visita
+        activa:
+          type: boolean
+        ya_ingreso:
+          type: boolean
+          description: Marcado en True cuando el visitante ya ingresó
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+        unidad:
+          type: integer
+          nullable: true
+          description: Unidad asociada a la visita
+   
+
+    RegistroVisita:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        guardia_nombre:
+          type: string
+          readOnly: true
+        tipo_acceso:
+          $ref: '#/components/schemas/TipoAccesoEnum'
+        codigo_qr_escaneado:
+          type: string
+          description: Código QR que se escaneó
+        hora_entrada:
+          type: string
+          format: date-time
+          readOnly: true
+        hora_salida:
+          type: string
+          format: date-time
+          nullable: true
+        observaciones:
+          type: string
+          nullable: true
+        visita:
+          type: integer
+          nullable: true
+        vehiculo:
+          type: integer
+          nullable: true
+        reserva:
+          type: integer
+          nullable: true
+        guardia_registro:
+          type: integer
+      required:
+      - codigo_qr_escaneado
+      - guardia_nombre
+      - guardia_registro
+      - hora_entrada
+      - id
+      - tipo_acceso
+    Reporte:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        tipo:
+          $ref: '#/components/schemas/ReporteTipoEnum'
+        titulo:
+          type: string
+          maxLength: 200
+        descripcion:
+          type: string
+        ubicacion:
+          type: string
+          nullable: true
+          maxLength: 200
+        foto:
+          type: string
+          format: uri
+          nullable: true
+        estado:
+          $ref: '#/components/schemas/ReporteEstadoEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+      required:
+      - created_at
+      - descripcion
+      - id
+      - propietario
+      - propietario_nombre
+      - tipo
+      - titulo
+      - updated_at
+    ReporteEstadoEnum:
+      enum:
+      - pendiente
+      - en_proceso
+      - resuelto
+      - cerrado
+      type: string
+      description: |-
+        * `pendiente` - Pendiente
+        * `en_proceso` - En Proceso
+        * `resuelto` - Resuelto
+        * `cerrado` - Cerrado
+    ReporteTipoEnum:
+      enum:
+      - mantenimiento
+      - ruido
+      - seguridad
+      - limpieza
+      - otro
+      type: string
+      description: |-
+        * `mantenimiento` - Mantenimiento
+        * `ruido` - Ruido Excesivo
+        * `seguridad` - Seguridad
+        * `limpieza` - Limpieza
+        * `otro` - Otro
+    ReservaAreaComun:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        area_nombre:
+          type: string
+          readOnly: true
+        fecha_reserva:
+          type: string
+          format: date
+          description: Fecha de la reserva
+        hora_inicio:
+          type: string
+          format: time
+          description: Hora de inicio
+        hora_fin:
+          type: string
+          format: time
+          description: Hora de finalización
+        num_personas:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        costo_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/ReservaAreaComunEstadoEnum'
+          readOnly: true
+        invitados:
+          description: Lista de invitados con nombres y documentos
+        qr_anfitrion:
+          type: string
+          readOnly: true
+          description: QR para el anfitrión
+        qr_invitados:
+          readOnly: true
+          description: Lista de QRs para invitados
+        observaciones:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+        area:
+          type: integer
+      required:
+      - area
+      - area_nombre
+      - costo_total
+      - created_at
+      - estado
+      - fecha_reserva
+      - hora_fin
+      - hora_inicio
+      - id
+      - num_personas
+      - propietario
+      - propietario_nombre
+      - qr_anfitrion
+      - qr_invitados
+      - updated_at
+    ReservaAreaComunEstadoEnum:
+      enum:
+      - pendiente
+      - confirmada
+      - rechazada
+      - cancelada
+      type: string
+      description: |-
+        * `pendiente` - Pendiente
+        * `confirmada` - Confirmada
+        * `rechazada` - Rechazada
+        * `cancelada` - Cancelada
+    TipoAccesoEnum:
+      enum:
+      - vehiculo
+      - visitante
+      - invitado_reserva
+      - anfitrion_reserva
+      type: string
+      description: |-
+        * `vehiculo` - Vehículo
+        * `visitante` - Visitante
+        * `invitado_reserva` - Invitado de Reserva
+        * `anfitrion_reserva` - Anfitrión de Reserva
+    TipoUnidadEnum:
+      enum:
+      - apartamento
+      - casa
+      - oficina
+      - local
+      type: string
+      description: |-
+        * `apartamento` - Apartamento
+        * `casa` - Casa
+        * `oficina` - Oficina
+        * `local` - Local Comercial
+    TipoVehiculoEnum:
+      enum:
+      - carro
+      - moto
+      - bicicleta
+      type: string
+      description: |-
+        * `carro` - Automóvil
+        * `moto` - Motocicleta
+        * `bicicleta` - Bicicleta
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+    TurnoEnum:
+      enum:
+      - dia
+      - noche
+      - mixto
+      type: string
+      description: |-
+        * `dia` - Diurno (6:00-18:00)
+        * `noche` - Nocturno (18:00-6:00)
+        * `mixto` - Mixto
+    UnidadHabitacional:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        numero_unidad:
+          type: string
+          description: 'Ej: A-101, B-203'
+          maxLength: 10
+        edificio:
+          type: string
+          nullable: true
+          maxLength: 50
+        area_m2:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        tipo_unidad:
+          $ref: '#/components/schemas/TipoUnidadEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+      required:
+      - area_m2
+      - created_at
+      - edificio
+      - id
+      - numero_unidad
+      - propietario
+      - propietario_nombre
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+      required:
+      - id
+      - username
+    Vehiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        qr_code_url:
+          type: string
+          readOnly: true
+        placa:
+          type: string
+          description: Placa única del vehículo
+          maxLength: 10
+        marca:
+          type: string
+          maxLength: 50
+        modelo:
+          type: string
+          maxLength: 50
+        color:
+          type: string
+          maxLength: 30
+        tipo_vehiculo:
+          $ref: '#/components/schemas/TipoVehiculoEnum'
+        qr_code:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+        qr_data:
+          type: string
+          readOnly: true
+          description: Datos del código QR
+        activo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+      required:
+      - color
+      - created_at
+      - id
+      - marca
+      - modelo
+      - placa
+      - propietario
+      - propietario_nombre
+      - qr_code
+      - qr_code_url
+      - qr_data
+    Visita:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        propietario_nombre:
+          type: string
+          readOnly: true
+        unidad_numero:
+          type: string
+          readOnly: true
+        nombre_visitante:
+          type: string
+          maxLength: 100
+        documento_visitante:
+          type: string
+          maxLength: 20
+        telefono_visitante:
+          type: string
+          nullable: true
+          maxLength: 15
+        fecha_visita:
+          type: string
+          format: date
+        hora_entrada_esperada:
+          type: string
+          format: time
+          nullable: true
+        observaciones:
+          type: string
+          nullable: true
+        qr_code:
+          type: string
+          readOnly: true
+          description: Código QR para la visita
+        activa:
+          type: boolean
+        ya_ingreso:
+          type: boolean
+          description: Marcado en True cuando el visitante ya ingresó
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        propietario:
+          type: integer
+          readOnly: true
+        unidad:
+          type: integer
+          nullable: true
+          description: Unidad asociada a la visita
+      required:
+      - created_at
+      - documento_visitante
+      - fecha_visita
+      - id
+      - nombre_visitante
+      - propietario
+      - propietario_nombre
+      - qr_code
+      - unidad_numero
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
